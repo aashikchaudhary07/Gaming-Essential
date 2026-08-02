@@ -1,0 +1,152 @@
+/* style.css */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at top,#1d4ed8 0%,transparent 40%),
+    radial-gradient(circle at bottom,#06b6d4 0%,transparent 35%),
+    #050816;
+    z-index:-2;
+}
+
+.background::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 49px,
+        rgba(255,255,255,.03) 50px
+    );
+    animation:bgMove 10s linear infinite;
+}
+
+@keyframes bgMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(50px);
+    }
+}
+
+header{
+    text-align:center;
+    padding:50px 20px 30px;
+}
+
+header h1{
+    font-size:3rem;
+    color:#38bdf8;
+    text-shadow:0 0 15px #38bdf8;
+}
+
+header p{
+    margin-top:10px;
+    color:#cbd5e1;
+    font-size:1.1rem;
+}
+
+.games{
+    width:min(1200px,90%);
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    padding:20px 0 50px;
+}
+
+.game-card{
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:25px;
+    transition:.3s;
+    position:relative;
+}
+
+.game-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(56,189,248,.45);
+}
+
+.game-card h2{
+    margin-bottom:15px;
+}
+
+.game-card p{
+    color:#d1d5db;
+    min-height:60px;
+}
+
+.game-card button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#38bdf8;
+    color:#03111d;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.game-card button:hover:not(:disabled){
+    background:#67e8f9;
+}
+
+.game-card button:disabled{
+    background:#374151;
+    color:#9ca3af;
+    cursor:not-allowed;
+}
+
+.badge{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#ef4444;
+    color:#fff;
+    font-size:.75rem;
+    padding:5px 10px;
+    border-radius:999px;
+    font-weight:700;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+}
+
+@media(max-width:600px){
+
+header h1{
+    font-size:2.2rem;
+}
+
+.games{
+    width:95%;
+}
+
+}
