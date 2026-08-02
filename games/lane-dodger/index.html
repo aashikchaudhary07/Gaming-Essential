@@ -1,0 +1,66 @@
+<!-- games/lane-dodger/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lane Dodger | Gaming Essential</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="menu">
+
+    <h1>🚗 Lane Dodger</h1>
+
+    <p>Dodge incoming cars and survive as long as possible.</p>
+
+    <button id="startBtn">PLAY</button>
+
+</div>
+
+<div id="hud">
+
+    <div id="score">Score : 0</div>
+
+    <button id="pauseBtn">Pause</button>
+
+</div>
+
+<div id="game">
+
+    <div class="road">
+
+        <div class="line l1"></div>
+        <div class="line l2"></div>
+
+        <div id="player"></div>
+
+    </div>
+
+</div>
+
+<div id="gameOver">
+
+    <h2>💥 Game Over</h2>
+
+    <p id="finalScore">Score : 0</p>
+
+    <button onclick="location.reload()">Play Again</button>
+
+    <button onclick="window.location.href='../../index.html'">
+        Home
+    </button>
+
+</div>
+
+<script src="game.js"></script>
+
+</body>
+</html>
